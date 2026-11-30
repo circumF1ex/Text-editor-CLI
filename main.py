@@ -36,8 +36,19 @@ def find_symb(s: str, symb: str):
 def count_symb(s: str, symb: str):
     return s.count(symb)
 
+def index_symb(s: str, symb: str):
+    return s.index(symb)
+
+#   здесь используется аргумент по умолчанию - " ". Если при вызове функции аргумента 
+#   не поступило, будет использован " ".
+def split_text(s: str, sep: str = " "):
+    return s.split(sep)
+
 #   вызов самописной функции по имени - передаём АРГУМЕНТЫ, функция возвращает результат
-print(count_symb(text2, " "))
+#print(count_symb(text2, " "))
+
+text2 = replace_symb(text2, "\n", "[\\n]")
+print(text2)
 
 def output():
     for i in range(text_lines_req):
