@@ -47,14 +47,15 @@ def split_text(s: str, sep: str = " "):
 #   вызов самописной функции по имени - передаём АРГУМЕНТЫ, функция возвращает результат
 #print(count_symb(text2, " "))
 
-text2 = replace_symb(text2, "\n", "[\\n]")
-print(text2)
+#text2 = replace_symb(text2, "\n", "💩")
+#print(text2)
 
-def output():
+def output(a: int, b: int):
     for i in range(text_lines_req):
         
-        s = str(i) + "." + text2[slicer_a : slicer_b].strip()
-        slicer_a += 100
-        slicer_b += 100
+        s = str(i) + "." + text2[a : b].strip()
+        a += 100
+        b += 100
         print(s)
 
+output(0, 100)
