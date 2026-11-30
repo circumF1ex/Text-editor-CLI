@@ -25,10 +25,25 @@ print(text_length, text_words, text_lines_req)
 slicer_a = 0
 slicer_b = 100
 
-for i in range(text_lines_req):
-    
-    s = str(i) + "." + text2[slicer_a : slicer_b].strip()
-    slicer_a += 100
-    slicer_b += 100
-    print(s)
+#   имя_функции (параметры функции - переменная: тип данных)
+def replace_symb(s: str, symb1: str, symb2: str):
+    #   при вызове вернуть результат МЕТОДА строки replace() 
+    return s.replace(symb1, symb2) 
+
+def find_symb(s: str, symb: str):
+    return s.find(symb)
+
+def count_symb(s: str, symb: str):
+    return s.count(symb)
+
+#   вызов самописной функции по имени - передаём АРГУМЕНТЫ, функция возвращает результат
+print(count_symb(text2, " "))
+
+def output():
+    for i in range(text_lines_req):
+        
+        s = str(i) + "." + text2[slicer_a : slicer_b].strip()
+        slicer_a += 100
+        slicer_b += 100
+        print(s)
 
