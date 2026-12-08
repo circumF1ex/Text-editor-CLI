@@ -30,7 +30,7 @@ def replace_symb(s: str, symb1: str, symb2: str):
     #   при вызове вернуть результат МЕТОДА строки replace() 
     return s.replace(symb1, symb2) 
 
-def find_symb(s: str, symb: str, start: int = 0, end: int = -1):
+def find_symb(s: str, symb: str, start: int = 0, end: int = None):
     return s.find(symb, start, end)
 
 def count_symb(s: str, symb: str):
@@ -51,25 +51,23 @@ def split_text(s: str, sep: str = " "):
 #print(text2)
 
 def find_all_symb(s: str, symb: str):
-    symb_i = []
-    index = 0
-    print(symb_i)
-    while index != -1:
-        print(index)
-        index = find_symb(s, symb, index)
-        symb_i.append(index)
-        index += 1
-    
-    return symb_i
+    index_list = []
+    t = count_symb(s, symb)
+    slicer_a = 0
+
+    for i in range(t):
+        index = find_symb(s, symb, slicer_a)
+        index_list.append(index)  
+        slicer_a = index + 1
+
+    return index_list
     
 def output(a: int, b: int):
     for i in range(text_lines_req):
         
-        s = str(i) + "." + text2[a : b].strip()
+        s = str(i) + "." + text2[a: b].strip()
         a += 100
         b += 100
         print(s)
 
-#output(0, 100)
-text2 = replace_symb(text2, "\n", "[\\n]")
-print(find_all_symb(text2, "[\\n]"))
+print(find_all_symb("01234012341010", "0"))
